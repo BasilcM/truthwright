@@ -1,6 +1,10 @@
 # Changelog
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+### Added
+- ChatGPT / Codex plugin package: `chatgpt/` manifest and `scripts/build_chatgpt_zip.py`.
+
 ## [1.1.0] — 2026-12-01
 ### Changed
 - Split into two plugins: `truthwright` (skills and agents, pure Markdown, works on every Claude surface and the plugin directory) and the optional `truthwright-tracker` (local MCP server).

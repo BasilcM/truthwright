@@ -1,0 +1,34 @@
+{
+  "name": "truthwright",
+  "version": "1.1.0",
+  "description": "Truthwright is an honest, human-in-the-loop job-search copilot. It builds your master profile from your resume, finds fresh roles that match it, scores fit, tailors truth-locked ATS-safe resumes, prepares full application packs (fit report, cover letter, recruiter note, form answers), tracks your pipeline with follow-up reminders and prepares you for interviews. It never invents facts about you and never applies or sends messages on your behalf.",
+  "author": {
+    "name": "Basil Chacko Mathew",
+    "url": "https://basilchackomathew.com"
+  },
+  "homepage": "https://github.com/BasilcM/truthwright",
+  "repository": "https://github.com/BasilcM/truthwright",
+  "license": "MIT",
+  "keywords": ["jobs", "career", "resume", "ats", "job-search", "cover-letter", "interview-prep"],
+  "interface": {
+    "displayName": "Truthwright",
+    "shortDescription": "Honest job-search copilot",
+    "longDescription": "Truthwright helps you run an honest job search from start to finish. Set up your master profile once from your resume, then find fresh roles that fit you, see a fit score with real gaps, get an ATS-safe resume tailored to each job using only facts from your own experience, and build an application pack with a cover letter, recruiter note and form answers. Track every application, get reminded to follow up, and prepare for interviews with likely questions and STAR stories from your real work. Truthwright never invents facts and never applies or sends messages for you: you stay in control.",
+    "developerName": "Basil Chacko Mathew",
+    "category": "Productivity",
+    "capabilities": [],
+    "websiteURL": "https://github.com/BasilcM/truthwright",
+    "supportURL": "https://github.com/BasilcM/truthwright/issues",
+    "privacyPolicyURL": "https://github.com/BasilcM/truthwright/blob/main/docs/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/BasilcM/truthwright/blob/main/LICENSE",
+    "defaultPrompt": [
+      "Set up my job-search profile from my resume.",
+      "Find fresh jobs that match my profile.",
+      "Tailor my resume for this job description."
+    ],
+    "brandColor": "#E39A2D",
+    "brandColorDark": "#F6C453",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  }
+}

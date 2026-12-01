@@ -36,6 +36,8 @@ Without the tracker, the skills keep your profile and tracker in plain files (`t
 /plugin install truthwright-tracker@truthwright      # optional
 ```
 
+**ChatGPT and Codex plugin directory:** build the package with `python3 scripts/build_chatgpt_zip.py` (skills-only, same skills).
+
 **Codex, Cursor, VS Code, Gemini CLI, Windsurf and other MCP apps:** ready-to-paste configs are in [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 
 ## Quick start
