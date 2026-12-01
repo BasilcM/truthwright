@@ -1,7 +1,7 @@
 __pycache__/
 *.pyc
 .DS_Store
-.careerforge/
+.truthwright/
 *.db
 *.csv
 .venv/

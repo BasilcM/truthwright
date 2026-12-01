@@ -7,4 +7,4 @@ labels: enhancement
 
 **Proposed behaviour:**
 
-**Does it keep CareerForge truth-locked and human-in-the-loop?**
+**Does it keep Truthwright truth-locked and human-in-the-loop?**

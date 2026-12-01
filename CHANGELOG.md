@@ -3,7 +3,8 @@ All notable changes are documented here. This project follows [Semantic Versioni
 
 ## [1.0.0] — 2026-12-01
 ### Added
-- Marketplace + plugin layout installable with `/plugin marketplace add basilcm/careerforge`.
+- Name: Truthwright (formerly a working title, CareerForge), new logo and README banner.
+- Marketplace + plugin layout installable with `/plugin marketplace add basilcm/truthwright`.
 - Skills: `setup`, `find-jobs`, `tailor-resume`, `apply-pack`, `tracker`, `interview-prep`.
 - Agents: `job-scout` (parallel source search), `resume-reviewer` (truth + ATS audit).
 - Zero-dependency MCP server: profile storage, SQLite tracker with validated status transitions, dedupe, ATS keyword coverage, follow-ups, stats, CSV export.

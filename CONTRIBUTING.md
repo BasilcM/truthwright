@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve CareerForge!
+Thanks for helping improve Truthwright!
 
 ## Ground rules
 1. **Truth-locked stays non-negotiable.** No change may let the assistant add facts that are not in the user's master profile.
@@ -10,10 +10,10 @@ Thanks for helping improve CareerForge!
 
 ## Workflow
 1. Fork, create a branch: `feat/<thing>` or `fix/<thing>`.
-2. Make the change; add or update tests in `plugins/careerforge/tests/`.
+2. Make the change; add or update tests in `plugins/truthwright/tests/`.
 3. Run:
    ```bash
-   python3 -m unittest discover -s plugins/careerforge/tests -v
+   python3 -m unittest discover -s plugins/truthwright/tests -v
    python3 scripts/validate_manifests.py
    ```
 4. Add a line under *Unreleased* in `CHANGELOG.md`.
@@ -25,4 +25,4 @@ Thanks for helping improve CareerForge!
 - Reference bundled files with paths relative to the skill folder, so skills work in any agent.
 
 ## Releasing (maintainers)
-Bump `version` in `plugins/careerforge/.claude-plugin/plugin.json` and `SERVER_VERSION` in the server, update the changelog, tag `vX.Y.Z`. Users get the update on their next `/plugin marketplace update`.
+Bump `version` in `plugins/truthwright/.claude-plugin/plugin.json` and `SERVER_VERSION` in the server, update the changelog, tag `vX.Y.Z`. Users get the update on their next `/plugin marketplace update`.

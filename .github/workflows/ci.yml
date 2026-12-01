@@ -20,4 +20,4 @@ jobs:
       - name: Validate manifests and skills
         run: python scripts/validate_manifests.py
       - name: Unit and protocol tests
-        run: python -m unittest discover -s plugins/careerforge/tests -v
+        run: python -m unittest discover -s plugins/truthwright/tests -v

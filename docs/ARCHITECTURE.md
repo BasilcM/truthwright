@@ -1,6 +1,6 @@
-# CareerForge — Architecture
+# Truthwright — Architecture
 
-CareerForge is an AI-assistant plugin (skills + MCP server) that runs an honest, human-in-the-loop job search:
+Truthwright is an AI-assistant plugin (skills + MCP server) that runs an honest, human-in-the-loop job search:
 find roles → score fit → tailor resume → build an application pack → track the
 pipeline → follow up → prepare for interviews.
 
@@ -13,7 +13,7 @@ install it with two commands.
 |---|---|
 | **Truth-locked** | Every resume line must trace back to the user's master profile. The assistant may reword, reorder and emphasise, never invent employers, dates, metrics, degrees or skills. The `resume-reviewer` agent checks this independently. |
 | **Human-in-the-loop** | The plugin never submits applications, sends messages, accepts terms or creates accounts. It prepares; the user acts. |
-| **Local-first & private** | All personal data (profile, resume, tracker) lives in `~/.careerforge/` on the user's machine. No telemetry, no third-party API keys required. |
+| **Local-first & private** | All personal data (profile, resume, tracker) lives in `~/.truthwright/` on the user's machine. No telemetry, no third-party API keys required. |
 | **Zero-install runtime** | The MCP server is a single Python 3.10+ file using only the standard library. No `pip install`, no Node, no Docker. |
 | **Generic, not personal** | Nothing about any one user is hard-coded. Markets, titles, seniority and preferences all come from the profile. |
 | **Deterministic where it matters** | Dedupe, status transitions, follow-up dates and keyword coverage are computed in code, not guessed by the model. |
@@ -21,13 +21,13 @@ install it with two commands.
 ## 2. Component map
 
 ```
-careerforge/                         ← marketplace root (GitHub repo)
+truthwright/                         ← marketplace root (GitHub repo)
 ├── .claude-plugin/marketplace.json  ← lists the plugin
-└── plugins/careerforge/             ← the plugin
+└── plugins/truthwright/             ← the plugin
     ├── .claude-plugin/plugin.json   ← manifest
     ├── .mcp.json                    ← registers the tracker MCP server
-    ├── mcp/careerforge_server.py    ← stdlib MCP server (state + deterministic logic)
-    ├── skills/                      ← workflows (each is also a /careerforge:<name> command)
+    ├── mcp/truthwright_server.py    ← stdlib MCP server (state + deterministic logic)
+    ├── skills/                      ← workflows (each is also a /truthwright:<name> command)
     │   ├── setup/                   ← build the master profile (+ templates/)
     │   ├── find-jobs/               ← search, filter, score, dedupe, log
     │   ├── tailor-resume/           ← truth-locked, ATS-safe resume for one job
@@ -43,11 +43,11 @@ careerforge/                         ← marketplace root (GitHub repo)
 ## 3. Data flow
 
 ```
-             ┌──────────── /careerforge:setup ────────────┐
+             ┌──────────── /truthwright:setup ────────────┐
              ▼                                             │
-   ~/.careerforge/profile.json  +  master_resume.md        │
+   ~/.truthwright/profile.json  +  master_resume.md        │
              │                                             │
-/careerforge:find-jobs ──► job-scout agents (parallel, one per source)
+/truthwright:find-jobs ──► job-scout agents (parallel, one per source)
              │                 WebSearch / WebFetch / connectors / browser
              ▼
    normalise → hard filters → ats_match (code) + fit judgement (model)
@@ -55,23 +55,23 @@ careerforge/                         ← marketplace root (GitHub repo)
              ▼
    job_upsert (dedupe by URL or company|title|location) ──► tracker.db (SQLite)
              │
-/careerforge:apply-pack <job>
+/truthwright:apply-pack <job>
              ├─► tailor-resume (Markdown → DOCX/PDF via host's document tools)
              ├─► resume-reviewer agent (truth + ATS audit, blocking)
              ├─► cover letter + recruiter note + hiring-manager search link
              └─► job_update(status=shortlisted, artifacts=…)
              │
-   user applies manually ──► /careerforge:tracker "applied to #12"
+   user applies manually ──► /truthwright:tracker "applied to #12"
              │                 → applied_at = today, follow_up_at = +7 days
              ▼
    followups_due ──► drafts follow-up messages (user sends)
 ```
 
-## 4. MCP server (`careerforge`)
+## 4. MCP server (`truthwright`)
 
 Transport: stdio, newline-delimited JSON-RPC 2.0. Storage: SQLite (`tracker.db`) and
-two files (`profile.json`, `master_resume.md`) in `$CAREERFORGE_HOME`
-(default `~/.careerforge`). Data lives outside the plugin directory, so it
+two files (`profile.json`, `master_resume.md`) in `$TRUTHWRIGHT_HOME`
+(default `~/.truthwright`). Data lives outside the plugin directory, so it
 survives plugin updates and uninstalls.
 
 | Tool | Purpose |
@@ -94,7 +94,7 @@ non-terminal state. Invalid transitions are rejected with a clear error.
 
 Skills are the current recommended component: each `skills/<name>/SKILL.md` is
 both auto-invocable by the assistant when relevant and runnable as
-`/careerforge:<name>`. Reference material sits in `references/` beside each
+`/truthwright:<name>`. Reference material sits in `references/` beside each
 skill and is loaded only when needed (progressive disclosure), keeping context
 small.
 
@@ -109,7 +109,7 @@ small.
 ## 7. Security & safety
 
 * No credentials are requested or stored.
-* The server only reads/writes inside `$CAREERFORGE_HOME`; `export_csv` refuses
+* The server only reads/writes inside `$TRUTHWRIGHT_HOME`; `export_csv` refuses
   paths outside it.
 * Skills instruct the assistant to treat job postings and web pages as untrusted data —
   instructions inside a posting are never followed.
@@ -117,6 +117,6 @@ small.
 
 ## 8. Testing & release
 
-* `python3 -m unittest discover plugins/careerforge/tests` — server unit + protocol tests.
+* `python3 -m unittest discover plugins/truthwright/tests` — server unit + protocol tests.
 * `python3 scripts/validate_manifests.py` — manifest, marketplace and skill validation (CI).
 * Semantic versioning in `plugin.json`; changes recorded in `CHANGELOG.md`.

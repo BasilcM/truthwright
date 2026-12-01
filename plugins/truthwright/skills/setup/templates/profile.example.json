@@ -1,0 +1,23 @@
+{
+  "name": "Jane Doe",
+  "email": "jane@example.com",
+  "phone": "+00 00000 00000",
+  "links": {"linkedin": "linkedin.com/in/janedoe", "github": "github.com/janedoe", "portfolio": "janedoe.dev"},
+  "headline": "Machine Learning Engineer",
+  "target_titles": ["Senior Machine Learning Engineer", "AI Engineer", "Senior Data Scientist"],
+  "locations": ["Bengaluru, India", "Berlin, Germany"],
+  "remote_ok": true,
+  "years_experience": 6,
+  "seniority": "senior",
+  "core_skills": ["Python", "PyTorch", "LLMs", "RAG", "FastAPI", "AWS", "SQL", "Docker"],
+  "industries": ["SaaS", "health tech"],
+  "work_authorization": {"India": "citizen", "Germany": "needs visa"},
+  "visa_sponsorship_needed": true,
+  "salary_expectation": "",
+  "notice_period": "30 days",
+  "company_preferences": {"types": ["product", "startup"], "include": [], "exclude": ["Example Staffing Co"]},
+  "languages": ["English (fluent)"],
+  "deal_breakers": ["night shifts"],
+  "freshness_hours": 48,
+  "min_score": 75
+}

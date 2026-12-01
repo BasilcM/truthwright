@@ -1,23 +1,23 @@
-# Using CareerForge in different AI apps
+# Using Truthwright in different AI apps
 
-CareerForge has two parts, and each works on its own:
+Truthwright has two parts, and each works on its own:
 
-1. **Skills** (`plugins/careerforge/skills/*/SKILL.md`): plain-Markdown workflows in the open Agent Skills format.
-2. **MCP server** (`plugins/careerforge/mcp/careerforge_server.py`): a local stdio server using the open Model Context Protocol. It needs only `python3` (3.10+).
+1. **Skills** (`plugins/truthwright/skills/*/SKILL.md`): plain-Markdown workflows in the open Agent Skills format.
+2. **MCP server** (`plugins/truthwright/mcp/truthwright_server.py`): a local stdio server using the open Model Context Protocol. It needs only `python3` (3.10+).
 
 First clone the repo somewhere permanent:
 
 ```bash
-git clone https://github.com/basilcm/careerforge ~/careerforge
+git clone https://github.com/basilcm/truthwright ~/truthwright
 ```
 
-The server path used below is then `~/careerforge/plugins/careerforge/mcp/careerforge_server.py`. Use the absolute path (e.g. `/Users/you/careerforge/...` or `C:\\Users\\you\\careerforge\\...`) where an app doesn't expand `~`.
+The server path used below is then `~/truthwright/plugins/truthwright/mcp/truthwright_server.py`. Use the absolute path (e.g. `/Users/you/truthwright/...` or `C:\\Users\\you\\truthwright\\...`) where an app doesn't expand `~`.
 
 ## Apps with plugin marketplaces
 
 ```
-/plugin marketplace add basilcm/careerforge
-/plugin install careerforge@careerforge
+/plugin marketplace add basilcm/truthwright
+/plugin install truthwright@truthwright
 ```
 
 This installs the skills, agents and MCP server together.
@@ -35,18 +35,18 @@ This installs the skills, agents and MCP server together.
 
 **TOML (Codex):**
 ```toml
-[mcp_servers.careerforge]
+[mcp_servers.truthwright]
 command = "python3"
-args = ["/ABSOLUTE/PATH/careerforge/plugins/careerforge/mcp/careerforge_server.py"]
+args = ["/ABSOLUTE/PATH/truthwright/plugins/truthwright/mcp/truthwright_server.py"]
 ```
 
 **JSON with `mcpServers`:**
 ```json
 {
   "mcpServers": {
-    "careerforge": {
+    "truthwright": {
       "command": "python3",
-      "args": ["/ABSOLUTE/PATH/careerforge/plugins/careerforge/mcp/careerforge_server.py"]
+      "args": ["/ABSOLUTE/PATH/truthwright/plugins/truthwright/mcp/truthwright_server.py"]
     }
   }
 }
@@ -56,10 +56,10 @@ args = ["/ABSOLUTE/PATH/careerforge/plugins/careerforge/mcp/careerforge_server.p
 ```json
 {
   "servers": {
-    "careerforge": {
+    "truthwright": {
       "type": "stdio",
       "command": "python3",
-      "args": ["/ABSOLUTE/PATH/careerforge/plugins/careerforge/mcp/careerforge_server.py"]
+      "args": ["/ABSOLUTE/PATH/truthwright/plugins/truthwright/mcp/truthwright_server.py"]
     }
   }
 }
@@ -67,13 +67,13 @@ args = ["/ABSOLUTE/PATH/careerforge/plugins/careerforge/mcp/careerforge_server.p
 
 On Windows, use `python` (or `py`) instead of `python3` if that's how Python is installed.
 
-Optional: set `"env": {"CAREERFORGE_HOME": "/path/to/data"}` to keep data somewhere other than `~/.careerforge`.
+Optional: set `"env": {"TRUTHWRIGHT_HOME": "/path/to/data"}` to keep data somewhere other than `~/.truthwright`.
 
 ## Skills in other agents
 
-- **Agents that support Agent Skills (`SKILL.md`)**: copy the folders in `plugins/careerforge/skills/` into the agent's skills directory (check your agent's docs for the location). Each skill only refers to files inside its own folder, so it works as-is.
+- **Agents that support Agent Skills (`SKILL.md`)**: copy the folders in `plugins/truthwright/skills/` into the agent's skills directory (check your agent's docs for the location). Each skill only refers to files inside its own folder, so it works as-is.
 - **Any other agent or chat app**: paste the relevant `SKILL.md` as instructions (or add it to your project's `AGENTS.md` / custom instructions), and connect the MCP server above.
 
 ## Web chat apps (e.g. ChatGPT on the web)
 
-Web chat apps can only connect to **remote** MCP servers over HTTPS, while CareerForge's server runs locally on your computer. Until a hosted HTTP version exists, use CareerForge in a desktop/CLI app from the tables above, or paste a `SKILL.md` into a project's instructions to get the workflow without the tracker.
+Web chat apps can only connect to **remote** MCP servers over HTTPS, while Truthwright's server runs locally on your computer. Until a hosted HTTP version exists, use Truthwright in a desktop/CLI app from the tables above, or paste a `SKILL.md` into a project's instructions to get the workflow without the tracker.
