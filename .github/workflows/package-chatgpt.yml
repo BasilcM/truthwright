@@ -1,0 +1,35 @@
+name: Build ChatGPT plugin ZIP
+
+on:
+  push:
+    branches:
+      - chatgpt-plugin
+    paths:
+      - "chatgpt/**"
+      - "plugins/truthwright/skills/**"
+      - "scripts/build_chatgpt_zip.py"
+      - ".github/workflows/package-chatgpt.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Build plugin bundle
+        run: python scripts/build_chatgpt_zip.py dist/truthwright-chatgpt.zip
+      - name: Stage package files for artifact
+        run: |
+          mkdir -p dist/package
+          unzip -q dist/truthwright-chatgpt.zip -d dist/package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: truthwright-chatgpt-plugin
+          path: dist/package/**
+          include-hidden-files: true
+          if-no-files-found: error
