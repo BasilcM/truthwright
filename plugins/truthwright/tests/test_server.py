@@ -183,6 +183,13 @@ class TestAts(Base):
         self.call("profile_save", master_resume_markdown=RESUME)
         self.assertGreater(self.call("ats_match", job_description=JD)["coverage_pct"], 0)
 
+    def test_locations_excluded(self):
+        self.call("profile_save", profile={"locations": ["Bengaluru, India"]}, master_resume_markdown=RESUME)
+        jd = "AI Engineer, Bengaluru (hybrid). Python, Python, Kubernetes, Kubernetes in Bengaluru."
+        res = self.call("ats_match", job_description=jd)
+        self.assertNotIn("bengaluru", res["matched"] + res["missing"])
+        self.assertIn("kubernetes", res["missing"])
+
     def test_symbols_terms(self):
         res = cf.ats_match("Strong C++ and C# needed. C++ daily. CI/CD pipelines, CI/CD.", "I write C# and CI/CD")
         self.assertIn("c#", res["matched"])

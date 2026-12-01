@@ -276,8 +276,9 @@ def contains_term(haystack: str, term: str) -> bool:
     return re.search(r"(?<![a-z0-9])" + re.escape(term) + r"(?![a-z0-9])", haystack) is not None
 
 
-def ats_match(job_description: str, resume_text: str) -> Dict[str, Any]:
-    terms = extract_terms(job_description)
+def ats_match(job_description: str, resume_text: str, exclude: Optional[set] = None) -> Dict[str, Any]:
+    exclude = exclude or set()
+    terms = [t for t in extract_terms(job_description) if t not in exclude]
     resume_low = " " + re.sub(r"\s+", " ", resume_text or "").lower() + " "
     matched = [t for t in terms if contains_term(resume_low, t)]
     missing = [t for t in terms if t not in matched]
@@ -483,15 +484,20 @@ def t_job_update(store: Store, args: Dict[str, Any]) -> Dict[str, Any]:
 
 def t_ats_match(store: Store, args: Dict[str, Any]) -> Dict[str, Any]:
     jd = args.get("job_description") or ""
-    if not jd and args.get("job_id"):
-        job = store.get(int(args["job_id"]))
-        jd = (job or {}).get("description", "")
+    places = list(store.load_profile().get("locations") or [])
+    if args.get("job_id"):
+        job = store.get(int(args["job_id"])) or {}
+        jd = jd or job.get("description", "")
+        places.append(job.get("location", ""))
+    # Place names are not skills: keep them out of keyword coverage.
+    exclude = {w for place in places for w in norm_text(str(place)).split()}
+    exclude |= {"hybrid", "onsite", "remote", "india", "usa", "uk"}
     if not jd.strip():
         raise ToolError("Provide job_description or a job_id whose description is stored")
     resume = args.get("resume_text") or store.load_resume()
     if not resume.strip():
         raise ToolError("No resume_text given and no master resume saved; run setup first")
-    return ats_match(jd, resume)
+    return ats_match(jd, resume, exclude)
 
 
 def t_followups_due(store: Store, args: Dict[str, Any]) -> Dict[str, Any]:
