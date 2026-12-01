@@ -40,10 +40,18 @@ def frontmatter(path):
 
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
-market = load_json(ROOT / ".claude-plugin" / "marketplace.json")
-for key in ("name", "owner", "plugins"):
-    if key not in market:
-        err(f"marketplace.json: missing '{key}'")
+MARKET = ROOT / ".claude-plugin" / "marketplace.json"
+if MARKET.exists():
+    market = load_json(MARKET)
+    for key in ("name", "owner", "plugins"):
+        if key not in market:
+            err(f"marketplace.json: missing '{key}'")
+else:
+    # Branches without a Claude marketplace (e.g. chatgpt-plugin): validate every plugin folder.
+    market = {"plugins": [
+        {"name": d.name, "source": f"./plugins/{d.name}"}
+        for d in sorted((ROOT / "plugins").iterdir()) if (d / ".claude-plugin" / "plugin.json").exists()
+    ]}
 
 for entry in market.get("plugins", []):
     source = entry.get("source", "")
@@ -89,6 +97,30 @@ for entry in market.get("plugins", []):
         fields, _ = frontmatter(agent)
         if not fields.get("name") or not fields.get("description"):
             err(f"{agent.relative_to(ROOT)}: needs name and description")
+
+# ChatGPT / Codex package manifest (chatgpt/.codex-plugin/plugin.json), when present.
+CODEX = ROOT / "chatgpt" / ".codex-plugin" / "plugin.json"
+if CODEX.exists():
+    cm = load_json(CODEX)
+    if not re.match(r"^[a-z0-9]+(-[a-z0-9]+)*$", cm.get("name", "")) or len(cm.get("name", "")) > 64:
+        err("codex plugin.json: name must be lowercase letters, numbers and single hyphens (max 64)")
+    if not re.match(r"^\d+\.\d+\.\d+$", cm.get("version", "")):
+        err("codex plugin.json: version must be semantic, e.g. 1.0.0")
+    if not cm.get("description") or len(cm["description"]) > 4000:
+        err("codex plugin.json: description is required (max 4000 characters)")
+    if not cm.get("author", {}).get("name"):
+        err("codex plugin.json: author.name is required")
+    ui = cm.get("interface", {})
+    for key, limit in (("displayName", 30), ("shortDescription", 30), ("longDescription", 4000), ("developerName", 80)):
+        if not ui.get(key) or len(ui[key]) > limit:
+            err(f"codex plugin.json: interface.{key} is required (max {limit} characters)")
+    for key in ("category", "composerIcon", "logo"):
+        if not ui.get(key):
+            err(f"codex plugin.json: interface.{key} is required")
+    if not isinstance(ui.get("capabilities"), list):
+        err("codex plugin.json: interface.capabilities must be a list ([] if none)")
+    if "mcpServers" in cm or (ROOT / "chatgpt" / ".mcp.json").exists():
+        err("codex package is skills-only: remove MCP configuration")
 
 if errors:
     print("Validation failed:")

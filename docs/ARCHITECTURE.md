@@ -22,7 +22,7 @@ install it with two commands.
 
 ```
 truthwright/                              ← marketplace root (GitHub repo)
-├── .claude-plugin/marketplace.json       ← lists both plugins
+├── chatgpt/.codex-plugin/plugin.json     ← ChatGPT / Codex manifest (this branch; the Claude marketplace file lives on main)
 └── plugins/
     ├── truthwright/                      ← skills + agents (pure Markdown, runs everywhere)
     │   ├── .claude-plugin/plugin.json

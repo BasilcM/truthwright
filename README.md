@@ -28,7 +28,7 @@ Truthwright comes as two plugins:
 
 Without the tracker, the skills keep your profile and tracker in plain files (`truthwright/profile.json`, `master_resume.md`, `tracker.csv`) in your working folder.
 
-**From this repository's plugin marketplace:**
+**From the Claude plugin marketplace** (published from the `main` branch):
 
 ```
 /plugin marketplace add basilcm/truthwright
@@ -80,7 +80,8 @@ The optional **Truthwright Tracker** MCP server (one stdlib-only Python file) gi
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ```
-.claude-plugin/marketplace.json        marketplace listing (folder name required by the plugin format)
+chatgpt/.codex-plugin/plugin.json      ChatGPT / Codex manifest (skills-only package)
+scripts/build_chatgpt_zip.py           builds the ChatGPT package ZIP
 plugins/truthwright/                   skills + agents (pure Markdown, runs everywhere)
   .claude-plugin/plugin.json           plugin manifest
   skills/<skill>/SKILL.md              workflows (+ references/, templates/)
