@@ -1,0 +1,17 @@
+{
+  "name": "careerforge",
+  "description": "CareerForge: an honest, human-in-the-loop AI job-search copilot for Claude.",
+  "owner": {
+    "name": "Basil Chacko Mathew",
+    "url": "https://basilchackomathew.com"
+  },
+  "plugins": [
+    {
+      "name": "careerforge",
+      "source": "./plugins/careerforge",
+      "description": "Find fresh roles, score fit, tailor truth-locked ATS resumes, build application packs, track your pipeline and prep for interviews.",
+      "category": "productivity",
+      "keywords": ["jobs", "career", "resume", "ats", "job-search", "interview"]
+    }
+  ]
+}
