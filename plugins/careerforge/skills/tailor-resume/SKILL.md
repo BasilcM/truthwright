@@ -28,7 +28,7 @@ Follow `references/ats-rules.md`. Structure:
 6. Projects / Education / Certifications as relevant.
 
 ## 4. Verify (blocking)
-If an Agent tool is available, run the **resume-reviewer** agent with the draft, the master resume and the job description. Otherwise do the same audit yourself using `${CLAUDE_PLUGIN_ROOT}/agents/resume-reviewer.md` as the checklist. Fix every **FABRICATED** or **UNSUPPORTED** finding before delivering. Re-run `ats_match` with the draft as `resume_text` and report coverage before → after.
+If an Agent tool is available, run the **resume-reviewer** agent with the draft, the master resume and the job description. Otherwise do the same audit yourself using `references/review-checklist.md` as the checklist. Fix every **FABRICATED** or **UNSUPPORTED** finding before delivering. Re-run `ats_match` with the draft as `resume_text` and report coverage before → after.
 
 ## 5. Deliver
 - Build a **DOCX and PDF** with the host's document tools/skills when available (single column, no tables/text boxes/images, standard fonts). Otherwise deliver clean Markdown the user can paste.

@@ -7,8 +7,8 @@ labels: bug
 
 **What happened / what you expected:**
 
-**Environment:** Claude Code version (`claude --version`), OS, `python3 --version`
+**Environment:** which AI app/agent and its version, OS, `python3 --version`
 
-**Server log** (if relevant, from `/plugin` → Errors or `claude --debug`):
+**Server log** (if relevant, from your app's MCP/plugin log):
 
 > Please remove personal details from logs before posting.

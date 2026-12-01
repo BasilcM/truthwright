@@ -9,9 +9,9 @@ CareerForge is an honest, human-in-the-loop job-search copilot. It builds your m
 /plugin install careerforge@careerforge
 ```
 
-One step on recent Claude Code: `/plugin install careerforge --marketplace basilcm/careerforge`
+Other apps (Codex, Cursor, VS Code, Gemini CLI, desktop chat apps): see [INTEGRATIONS](../../docs/INTEGRATIONS.md).
 
-Needs `python3` (3.9+) on your PATH. No API keys or packages.
+Needs `python3` (3.10+) on your PATH. No API keys or packages.
 
 ## Use
 

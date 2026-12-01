@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """CareerForge MCP server.
 
-A zero-dependency (Python 3.9+ standard library only) Model Context Protocol
-server that gives Claude durable, deterministic state for a job search:
+A zero-dependency (Python 3.10+ standard library only) Model Context Protocol
+server that gives an AI assistant durable, deterministic state for a job search:
 
 * the user's master profile and resume,
 * a SQLite application tracker with validated status transitions,

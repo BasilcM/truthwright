@@ -1,33 +1,28 @@
 # CareerForge
 
-**An honest, human-in-the-loop job-search copilot for Claude.**
+**An honest, human-in-the-loop AI job-search copilot. Works with any AI app that supports plugins, Agent Skills or MCP.**
 
 CareerForge finds fresh roles that fit you, scores them, tailors a truth-locked ATS resume for each one, builds the full application pack, tracks your pipeline and gets you ready for interviews. **It never applies on your behalf and never invents anything about you.**
 
 [![CI](https://github.com/basilcm/careerforge/actions/workflows/ci.yml/badge.svg)](https://github.com/basilcm/careerforge/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
-![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
 ---
 
 ## Install
 
-In Claude Code:
+**Plugin marketplace (one command per line):**
 
 ```
 /plugin marketplace add basilcm/careerforge
 /plugin install careerforge@careerforge
 ```
 
-or from your shell:
+**Codex, Cursor, VS Code, Gemini CLI, Windsurf and other MCP apps:** add the MCP server and skills; ready-to-paste configs are in [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 
-```bash
-claude plugin marketplace add basilcm/careerforge
-claude plugin install careerforge@careerforge
-```
-
-Requirements: Python 3.9+ on your `PATH` as `python3` (preinstalled on macOS and most Linux; on Windows install it from python.org). Nothing else: no API keys, no `pip install`.
+Requirements: Python 3.10+ (`python3`). Nothing else: no API keys, no `pip install`.
 
 ## Quick start
 
@@ -41,7 +36,7 @@ Requirements: Python 3.9+ on your `PATH` as `python3` (preinstalled on macOS and
 
 ## What's inside
 
-| Skill | What it does |
+| Skill (`/careerforge:<name>` in plugin apps) | What it does |
 |---|---|
 | `/careerforge:setup` | Builds your master profile and master resume (from a file or a short interview) |
 | `/careerforge:find-jobs` | Searches connectors, company ATS boards and job sites in parallel; filters by freshness, seniority, location and visa; scores fit 0–100; dedupes; logs to your tracker |
@@ -55,7 +50,7 @@ Requirements: Python 3.9+ on your `PATH` as `python3` (preinstalled on macOS and
 | `job-scout` | Searches one source; many run in parallel |
 | `resume-reviewer` | Independent truth + ATS audit; blocks fabricated or stretched claims |
 
-The bundled **CareerForge MCP server** (one stdlib-only Python file) gives Claude durable state and deterministic logic: profile storage, a SQLite tracker with validated status transitions, URL/company-aware dedupe, ATS keyword coverage, follow-up scheduling and pipeline stats.
+The bundled **CareerForge MCP server** (one stdlib-only Python file) gives your assistant durable state and deterministic logic: profile storage, a SQLite tracker with validated status transitions, URL/company-aware dedupe, ATS keyword coverage, follow-up scheduling and pipeline stats.
 
 ## Principles
 
@@ -69,24 +64,23 @@ The bundled **CareerForge MCP server** (one stdlib-only Python file) gives Claud
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ```
-.claude-plugin/marketplace.json        marketplace listing
+.claude-plugin/marketplace.json        marketplace listing (folder name required by the plugin format)
 plugins/careerforge/
-  .claude-plugin/plugin.json           manifest
+  .claude-plugin/plugin.json           plugin manifest
   .mcp.json                            registers the MCP server
   mcp/careerforge_server.py            tracker + ATS + profile (Python stdlib)
-  skills/<skill>/SKILL.md              workflows (+ references/)
+  skills/<skill>/SKILL.md              workflows (+ references/, templates/)
   agents/*.md                          job-scout, resume-reviewer
-  templates/                           profile + master resume templates
   tests/                               unit & protocol tests
+scripts/validate_manifests.py          manifest + skill validator
 ```
 
 ## Development
 
 ```bash
 git clone https://github.com/basilcm/careerforge && cd careerforge
+python3 scripts/validate_manifests.py
 python3 -m unittest discover -s plugins/careerforge/tests -v
-claude plugin validate .
-claude --plugin-dir ./plugins/careerforge      # try it locally
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Releases follow [SemVer](https://semver.org); see [CHANGELOG.md](CHANGELOG.md).

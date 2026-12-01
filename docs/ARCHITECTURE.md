@@ -1,6 +1,6 @@
 # CareerForge — Architecture
 
-CareerForge is a Claude plugin that runs an honest, human-in-the-loop job search:
+CareerForge is an AI-assistant plugin (skills + MCP server) that runs an honest, human-in-the-loop job search:
 find roles → score fit → tailor resume → build an application pack → track the
 pipeline → follow up → prepare for interviews.
 
@@ -11,10 +11,10 @@ install it with two commands.
 
 | Principle | What it means in practice |
 |---|---|
-| **Truth-locked** | Every resume line must trace back to the user's master profile. Claude may reword, reorder and emphasise, never invent employers, dates, metrics, degrees or skills. The `resume-reviewer` agent checks this independently. |
+| **Truth-locked** | Every resume line must trace back to the user's master profile. The assistant may reword, reorder and emphasise, never invent employers, dates, metrics, degrees or skills. The `resume-reviewer` agent checks this independently. |
 | **Human-in-the-loop** | The plugin never submits applications, sends messages, accepts terms or creates accounts. It prepares; the user acts. |
 | **Local-first & private** | All personal data (profile, resume, tracker) lives in `~/.careerforge/` on the user's machine. No telemetry, no third-party API keys required. |
-| **Zero-install runtime** | The MCP server is a single Python 3.9+ file using only the standard library. No `pip install`, no Node, no Docker. |
+| **Zero-install runtime** | The MCP server is a single Python 3.10+ file using only the standard library. No `pip install`, no Node, no Docker. |
 | **Generic, not personal** | Nothing about any one user is hard-coded. Markets, titles, seniority and preferences all come from the profile. |
 | **Deterministic where it matters** | Dedupe, status transitions, follow-up dates and keyword coverage are computed in code, not guessed by the model. |
 
@@ -28,7 +28,7 @@ careerforge/                         ← marketplace root (GitHub repo)
     ├── .mcp.json                    ← registers the tracker MCP server
     ├── mcp/careerforge_server.py    ← stdlib MCP server (state + deterministic logic)
     ├── skills/                      ← workflows (each is also a /careerforge:<name> command)
-    │   ├── setup/                   ← build the master profile (interview or from a resume)
+    │   ├── setup/                   ← build the master profile (+ templates/)
     │   ├── find-jobs/               ← search, filter, score, dedupe, log
     │   ├── tailor-resume/           ← truth-locked, ATS-safe resume for one job
     │   ├── apply-pack/              ← resume + cover letter + outreach + match report
@@ -37,7 +37,6 @@ careerforge/                         ← marketplace root (GitHub repo)
     ├── agents/
     │   ├── job-scout.md             ← searches ONE source; run in parallel
     │   └── resume-reviewer.md       ← independent truth + ATS audit of a tailored resume
-    ├── templates/                   ← profile example, resume Markdown template
     └── tests/                       ← unit tests for the MCP server
 ```
 
@@ -94,14 +93,15 @@ non-terminal state. Invalid transitions are rejected with a clear error.
 ## 5. Why skills, not commands
 
 Skills are the current recommended component: each `skills/<name>/SKILL.md` is
-both auto-invocable by Claude when relevant and runnable as
+both auto-invocable by the assistant when relevant and runnable as
 `/careerforge:<name>`. Reference material sits in `references/` beside each
 skill and is loaded only when needed (progressive disclosure), keeping context
 small.
 
 ## 6. Portability
 
-* Works in Claude Code (CLI, desktop, web) and in Claude apps that load plugins.
+* Installs as a plugin from the marketplace in apps that support plugin marketplaces.
+* The MCP server works in any MCP client (Codex, Cursor, VS Code, Gemini CLI, Windsurf, desktop chat apps); skills work in any agent that reads `SKILL.md`. See [INTEGRATIONS](INTEGRATIONS.md).
 * No `bin/` directory, so hosts that refuse executables still install it.
 * Job sources degrade gracefully: connectors (e.g. Indeed) → web search → browser.
   A missing source is reported, never faked.
@@ -111,12 +111,12 @@ small.
 * No credentials are requested or stored.
 * The server only reads/writes inside `$CAREERFORGE_HOME`; `export_csv` refuses
   paths outside it.
-* Skills instruct Claude to treat job postings and web pages as untrusted data —
+* Skills instruct the assistant to treat job postings and web pages as untrusted data —
   instructions inside a posting are never followed.
 * Consent boxes, account creation, CAPTCHAs and submissions are always left to the user.
 
 ## 8. Testing & release
 
 * `python3 -m unittest discover plugins/careerforge/tests` — server unit + protocol tests.
-* `claude plugin validate .` — manifest and marketplace validation (CI).
+* `python3 scripts/validate_manifests.py` — manifest, marketplace and skill validation (CI).
 * Semantic versioning in `plugin.json`; changes recorded in `CHANGELOG.md`.

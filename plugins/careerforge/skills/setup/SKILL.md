@@ -18,7 +18,7 @@ In order of preference:
 3. A connected source the user names (e.g. an Indeed or LinkedIn profile through a connector).
 4. Otherwise interview the user, one section at a time: roles (company, title, dates, location), 3–6 achievement bullets each with numbers *they* supply, education, certifications, projects, links.
 
-Convert it to clean Markdown using `${CLAUDE_PLUGIN_ROOT}/templates/master_resume.template.md` as the shape. Keep every fact the user gave; the master resume should be **longer** than any one-page tailored resume, holding every bullet worth choosing from.
+Convert it to clean Markdown using `templates/master_resume.template.md` (in this skill folder) as the shape. Keep every fact the user gave; the master resume should be **longer** than any one-page tailored resume, holding every bullet worth choosing from.
 
 ## 3. Collect search preferences
 Ask only for what is missing, in one compact message (offer sensible defaults the user can accept with "yes"):
@@ -36,7 +36,7 @@ Ask only for what is missing, in one compact message (offer sensible defaults th
 | `freshness_hours` | Default 48 |
 | `min_score` | Shortlist threshold, default 75 |
 
-See `${CLAUDE_PLUGIN_ROOT}/templates/profile.example.json` for the full shape.
+See `templates/profile.example.json` for the full shape.
 
 ## 4. Confirm, then save
 Show the profile as a compact table and the resume headings. Fix anything the user corrects. Then call `profile_save` with `profile` and `master_resume_markdown`. Confirm with `profile_get` that `complete` is true.
