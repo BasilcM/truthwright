@@ -20,5 +20,8 @@
     "interview-prep",
     "tracker"
   ],
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/BasilcM/truthwright#readme",
+  "supportUrl": "https://github.com/BasilcM/truthwright/issues",
+  "privacyPolicyUrl": "https://github.com/BasilcM/truthwright/blob/main/docs/PRIVACY.md"
 }
