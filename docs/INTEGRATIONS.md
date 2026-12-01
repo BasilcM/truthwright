@@ -3,7 +3,7 @@
 Truthwright has two parts, and each works on its own:
 
 1. **Skills** (`plugins/truthwright/skills/*/SKILL.md`): plain-Markdown workflows in the open Agent Skills format.
-2. **MCP server** (`plugins/truthwright/mcp/truthwright_server.py`): a local stdio server using the open Model Context Protocol. It needs only `python3` (3.10+).
+2. **MCP server** (`plugins/truthwright-tracker/mcp/truthwright_server.py`): a local stdio server using the open Model Context Protocol. It needs only `python3` (3.10+).
 
 First clone the repo somewhere permanent:
 
@@ -11,16 +11,17 @@ First clone the repo somewhere permanent:
 git clone https://github.com/basilcm/truthwright ~/truthwright
 ```
 
-The server path used below is then `~/truthwright/plugins/truthwright/mcp/truthwright_server.py`. Use the absolute path (e.g. `/Users/you/truthwright/...` or `C:\\Users\\you\\truthwright\\...`) where an app doesn't expand `~`.
+The server path used below is then `~/truthwright/plugins/truthwright-tracker/mcp/truthwright_server.py`. Use the absolute path (e.g. `/Users/you/truthwright/...` or `C:\\Users\\you\\truthwright\\...`) where an app doesn't expand `~`.
 
 ## Apps with plugin marketplaces
 
 ```
 /plugin marketplace add basilcm/truthwright
 /plugin install truthwright@truthwright
+/plugin install truthwright-tracker@truthwright   # optional local tracker
 ```
 
-This installs the skills, agents and MCP server together.
+The first installs the skills and agents; the second adds the local MCP tracker.
 
 ## MCP clients
 
@@ -37,7 +38,7 @@ This installs the skills, agents and MCP server together.
 ```toml
 [mcp_servers.truthwright]
 command = "python3"
-args = ["/ABSOLUTE/PATH/truthwright/plugins/truthwright/mcp/truthwright_server.py"]
+args = ["/ABSOLUTE/PATH/truthwright/plugins/truthwright-tracker/mcp/truthwright_server.py"]
 ```
 
 **JSON with `mcpServers`:**
@@ -46,7 +47,7 @@ args = ["/ABSOLUTE/PATH/truthwright/plugins/truthwright/mcp/truthwright_server.p
   "mcpServers": {
     "truthwright": {
       "command": "python3",
-      "args": ["/ABSOLUTE/PATH/truthwright/plugins/truthwright/mcp/truthwright_server.py"]
+      "args": ["/ABSOLUTE/PATH/truthwright/plugins/truthwright-tracker/mcp/truthwright_server.py"]
     }
   }
 }
@@ -59,7 +60,7 @@ args = ["/ABSOLUTE/PATH/truthwright/plugins/truthwright/mcp/truthwright_server.p
     "truthwright": {
       "type": "stdio",
       "command": "python3",
-      "args": ["/ABSOLUTE/PATH/truthwright/plugins/truthwright/mcp/truthwright_server.py"]
+      "args": ["/ABSOLUTE/PATH/truthwright/plugins/truthwright-tracker/mcp/truthwright_server.py"]
     }
   }
 }

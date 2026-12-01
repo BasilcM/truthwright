@@ -10,10 +10,10 @@ Thanks for helping improve Truthwright!
 
 ## Workflow
 1. Fork, create a branch: `feat/<thing>` or `fix/<thing>`.
-2. Make the change; add or update tests in `plugins/truthwright/tests/`.
+2. Make the change; add or update tests in `plugins/truthwright-tracker/tests/`.
 3. Run:
    ```bash
-   python3 -m unittest discover -s plugins/truthwright/tests -v
+   python3 -m unittest discover -s plugins/truthwright-tracker/tests -v
    python3 scripts/validate_manifests.py
    ```
 4. Add a line under *Unreleased* in `CHANGELOG.md`.

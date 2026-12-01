@@ -1,8 +1,8 @@
 {
   "name": "truthwright",
   "displayName": "Truthwright",
-  "version": "1.0.0",
-  "description": "Honest, human-in-the-loop job-search copilot: find roles, score fit, tailor truth-locked ATS resumes, build application packs, track your pipeline and prepare for interviews. Local-first; never applies on your behalf.",
+  "version": "1.1.0",
+  "description": "Honest, human-in-the-loop job-search copilot: find roles, score fit, tailor truth-locked ATS resumes, build application packs, track your pipeline and prepare for interviews. Never applies on your behalf.",
   "author": {
     "name": "Basil Chacko Mathew",
     "url": "https://basilchackomathew.com"
@@ -20,7 +20,5 @@
     "interview-prep",
     "tracker"
   ],
-  "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://github.com/basilcm/truthwright#readme",
-  "supportUrl": "https://github.com/basilcm/truthwright/issues"
+  "icon": "./.claude-plugin/icon.png"
 }

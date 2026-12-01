@@ -19,16 +19,24 @@ A *wright* is a maker: a shipwright builds ships, a playwright writes plays. Tru
 
 ## Install
 
-**Plugin marketplace (one command per line):**
+Truthwright comes as two plugins:
+
+| Plugin | What it is | Where it runs |
+|---|---|---|
+| **truthwright** | The skills and agents: setup, find-jobs, tailor-resume, apply-pack, tracker, interview-prep | Everywhere: chat, desktop, CLI and other AI apps |
+| **truthwright-tracker** *(optional)* | A local MCP server that stores your profile and tracker in SQLite and computes dedupe, ATS keyword match and follow-up dates exactly | On your computer (needs Python 3.10+) |
+
+Without the tracker, the skills keep your profile and tracker in plain files (`truthwright/profile.json`, `master_resume.md`, `tracker.csv`) in your working folder.
+
+**From this repository's plugin marketplace:**
 
 ```
 /plugin marketplace add basilcm/truthwright
 /plugin install truthwright@truthwright
+/plugin install truthwright-tracker@truthwright      # optional
 ```
 
-**Codex, Cursor, VS Code, Gemini CLI, Windsurf and other MCP apps:** add the MCP server and skills; ready-to-paste configs are in [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
-
-Requirements: Python 3.10+ (`python3`). Nothing else: no API keys, no `pip install`.
+**Codex, Cursor, VS Code, Gemini CLI, Windsurf and other MCP apps:** ready-to-paste configs are in [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 
 ## Quick start
 
@@ -56,7 +64,7 @@ Requirements: Python 3.10+ (`python3`). Nothing else: no API keys, no `pip insta
 | `job-scout` | Searches one source; many run in parallel |
 | `resume-reviewer` | Independent truth + ATS audit; blocks fabricated or stretched claims |
 
-The bundled **Truthwright MCP server** (one stdlib-only Python file) gives your assistant durable state and deterministic logic: profile storage, a SQLite tracker with validated status transitions, URL/company-aware dedupe, ATS keyword coverage, follow-up scheduling and pipeline stats.
+The optional **Truthwright Tracker** MCP server (one stdlib-only Python file) gives your assistant durable state and deterministic logic: profile storage, a SQLite tracker with validated status transitions, URL/company-aware dedupe, ATS keyword coverage, follow-up scheduling and pipeline stats.
 
 ## Principles
 
@@ -71,12 +79,13 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ```
 .claude-plugin/marketplace.json        marketplace listing (folder name required by the plugin format)
-plugins/truthwright/
+plugins/truthwright/                   skills + agents (pure Markdown, runs everywhere)
   .claude-plugin/plugin.json           plugin manifest
-  .mcp.json                            registers the MCP server
-  mcp/truthwright_server.py            tracker + ATS + profile (Python stdlib)
   skills/<skill>/SKILL.md              workflows (+ references/, templates/)
   agents/*.md                          job-scout, resume-reviewer
+plugins/truthwright-tracker/           optional local MCP server
+  .mcp.json                            registers the server
+  mcp/truthwright_server.py            tracker + ATS + profile (Python stdlib)
   tests/                               unit & protocol tests
 scripts/validate_manifests.py          manifest + skill validator
 ```
@@ -86,7 +95,7 @@ scripts/validate_manifests.py          manifest + skill validator
 ```bash
 git clone https://github.com/basilcm/truthwright && cd truthwright
 python3 scripts/validate_manifests.py
-python3 -m unittest discover -s plugins/truthwright/tests -v
+python3 -m unittest discover -s plugins/truthwright-tracker/tests -v
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Releases follow [SemVer](https://semver.org); see [CHANGELOG.md](CHANGELOG.md).

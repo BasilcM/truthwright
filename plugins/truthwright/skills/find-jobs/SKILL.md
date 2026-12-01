@@ -1,12 +1,18 @@
 ---
 name: find-jobs
-description: Find fresh job postings that match the user's Truthwright profile, score them for fit, remove duplicates and log them to the tracker. Use when the user asks to find, search or look for jobs or roles, asks "what's new for me", or wants a daily or weekly job sweep.
+description: "Find fresh job postings that match the user's Truthwright profile, score them for fit, remove duplicates and log them to the tracker. Use when the user asks to find, search or look for jobs or roles, asks \"what's new for me\", or wants a daily or weekly job sweep."
 argument-hint: "[optional focus, e.g. 'remote only', 'Berlin', 'last 24h', 'startups']"
 ---
 
 # Find jobs
 
 Goal: a short, trustworthy list of **fresh, relevant** roles, not a long noisy one.
+
+
+## Where data lives
+- **Truthwright Tracker installed** (tools such as `profile_get`, `job_upsert`, `job_update`, `ats_match`, `followups_due` are available): use those tools. They store everything on the user's computer and compute dedupe, dates and keyword coverage exactly.
+- **Otherwise** keep the same data in plain files in a `truthwright/` folder in the user's working folder (ask once where if unclear): `profile.json`, `master_resume.md` and `tracker.csv` with the columns `id,status,score,company,title,location,url,posted_at,applied_at,follow_up_at,verdict,why,gaps,notes`. Read a file before changing it, never delete rows, treat a job as a duplicate when the URL or company+title+location matches, and set `follow_up_at` to the applied date + 7 days. Wherever these steps name a tracker tool, do the same thing with these files; for `ats_match`, list the job's key terms and check each against the resume yourself.
+- **No file access** (plain chat): keep the profile and tracker as tables in the conversation and offer them as a downloadable file or spreadsheet at the end.
 
 ## 1. Load the profile
 Call `profile_get`. If `complete` is false, run the **setup** skill for the missing fields first. Apply any one-off focus from `$ARGUMENTS` on top of the profile for this run only.

@@ -1,0 +1,23 @@
+{
+  "name": "truthwright-tracker",
+  "displayName": "Truthwright Tracker",
+  "version": "1.1.0",
+  "description": "Optional local tracker for Truthwright: profile storage, SQLite application tracker, deterministic ATS keyword match and follow-up reminders (Python standard library, runs on your computer).",
+  "author": {
+    "name": "Basil Chacko Mathew",
+    "url": "https://basilchackomathew.com"
+  },
+  "homepage": "https://github.com/basilcm/truthwright",
+  "repository": "https://github.com/basilcm/truthwright",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "jobs",
+    "tracker",
+    "mcp",
+    "ats"
+  ],
+  "dependencies": [
+    "truthwright"
+  ]
+}

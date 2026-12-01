@@ -11,7 +11,25 @@
       "source": "./plugins/truthwright",
       "description": "Find fresh roles, score fit, tailor truth-locked ATS resumes, build application packs, track your pipeline and prep for interviews.",
       "category": "productivity",
-      "keywords": ["jobs", "career", "resume", "ats", "job-search", "interview"]
+      "keywords": [
+        "jobs",
+        "career",
+        "resume",
+        "ats",
+        "job-search",
+        "interview"
+      ]
+    },
+    {
+      "name": "truthwright-tracker",
+      "source": "./plugins/truthwright-tracker",
+      "description": "Optional local tracker (MCP server) for Truthwright: SQLite pipeline, dedupe, ATS keyword match, follow-ups. Runs on your computer with python3.",
+      "category": "productivity",
+      "keywords": [
+        "jobs",
+        "tracker",
+        "mcp"
+      ]
     }
   ]
 }

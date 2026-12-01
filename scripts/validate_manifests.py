@@ -65,7 +65,7 @@ for entry in market.get("plugins", []):
     if icon and not (pdir / icon).is_file():
         err(f"plugin.json: icon not found: {icon}")
 
-    mcp = load_json(pdir / ".mcp.json")
+    mcp = load_json(pdir / ".mcp.json") if (pdir / ".mcp.json").exists() else {}
     for name, server in mcp.get("mcpServers", {}).items():
         for arg in server.get("args", []):
             local = arg.replace("${CLAUDE_PLUGIN_ROOT}/", "")
@@ -73,8 +73,8 @@ for entry in market.get("plugins", []):
                 err(f".mcp.json server {name}: file not found: {local}")
 
     skills = sorted((pdir / "skills").glob("*/SKILL.md"))
-    if not skills:
-        err("no skills found")
+    if not skills and not mcp:
+        err(f"{entry.get('name')}: no skills or MCP servers found")
     for skill in skills:
         fields, body = frontmatter(skill)
         rel = skill.relative_to(ROOT)
@@ -95,5 +95,5 @@ if errors:
     for e in errors:
         print(f"  - {e}")
     sys.exit(1)
-print(f"Validation passed ({len(market.get('plugins', []))} plugin, "
+print(f"Validation passed ({len(market.get('plugins', []))} plugins, "
       f"{sum(1 for _ in ROOT.glob('plugins/*/skills/*/SKILL.md'))} skills)")

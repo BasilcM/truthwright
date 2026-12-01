@@ -1,6 +1,12 @@
 # Changelog
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org).
 
+## [1.1.0] — 2026-12-01
+### Changed
+- Split into two plugins: `truthwright` (skills and agents, pure Markdown, works on every Claude surface and the plugin directory) and the optional `truthwright-tracker` (local MCP server).
+- Skills fall back to plain files (`profile.json`, `master_resume.md`, `tracker.csv`) when the tracker isn't installed.
+- ATS match ignores place names.
+
 ## [1.0.0] — 2026-12-01
 ### Added
 - Name: Truthwright (formerly a working title, CareerForge), new logo and README banner.

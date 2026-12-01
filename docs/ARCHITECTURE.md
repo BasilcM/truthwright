@@ -21,24 +21,30 @@ install it with two commands.
 ## 2. Component map
 
 ```
-truthwright/                         ← marketplace root (GitHub repo)
-├── .claude-plugin/marketplace.json  ← lists the plugin
-└── plugins/truthwright/             ← the plugin
-    ├── .claude-plugin/plugin.json   ← manifest
-    ├── .mcp.json                    ← registers the tracker MCP server
-    ├── mcp/truthwright_server.py    ← stdlib MCP server (state + deterministic logic)
-    ├── skills/                      ← workflows (each is also a /truthwright:<name> command)
-    │   ├── setup/                   ← build the master profile (+ templates/)
-    │   ├── find-jobs/               ← search, filter, score, dedupe, log
-    │   ├── tailor-resume/           ← truth-locked, ATS-safe resume for one job
-    │   ├── apply-pack/              ← resume + cover letter + outreach + match report
-    │   ├── tracker/                 ← pipeline view, status updates, follow-ups, CSV export
-    │   └── interview-prep/          ← role-specific question bank + STAR stories
-    ├── agents/
-    │   ├── job-scout.md             ← searches ONE source; run in parallel
-    │   └── resume-reviewer.md       ← independent truth + ATS audit of a tailored resume
-    └── tests/                       ← unit tests for the MCP server
+truthwright/                              ← marketplace root (GitHub repo)
+├── .claude-plugin/marketplace.json       ← lists both plugins
+└── plugins/
+    ├── truthwright/                      ← skills + agents (pure Markdown, runs everywhere)
+    │   ├── .claude-plugin/plugin.json
+    │   ├── skills/
+    │   │   ├── setup/                    ← build the master profile (+ templates/)
+    │   │   ├── find-jobs/                ← search, filter, score, dedupe, log
+    │   │   ├── tailor-resume/            ← truth-locked, ATS-safe resume for one job
+    │   │   ├── apply-pack/               ← resume + cover letter + outreach + match report
+    │   │   ├── tracker/                  ← pipeline view, status updates, follow-ups, CSV export
+    │   │   └── interview-prep/           ← role-specific question bank + STAR stories
+    │   └── agents/
+    │       ├── job-scout.md              ← searches ONE source; run in parallel
+    │       └── resume-reviewer.md        ← independent truth + ATS audit of a tailored resume
+    └── truthwright-tracker/              ← optional local MCP server
+        ├── .mcp.json
+        ├── mcp/truthwright_server.py     ← stdlib MCP server (state + deterministic logic)
+        └── tests/
 ```
+
+Without the tracker, skills store the same data in plain files (`profile.json`,
+`master_resume.md`, `tracker.csv`) in a `truthwright/` folder in the user's working
+folder, or as tables in the conversation when no file access exists.
 
 ## 3. Data flow
 
@@ -67,7 +73,7 @@ truthwright/                         ← marketplace root (GitHub repo)
    followups_due ──► drafts follow-up messages (user sends)
 ```
 
-## 4. MCP server (`truthwright`)
+## 4. Optional MCP server (`truthwright-tracker`)
 
 Transport: stdio, newline-delimited JSON-RPC 2.0. Storage: SQLite (`tracker.db`) and
 two files (`profile.json`, `master_resume.md`) in `$TRUTHWRIGHT_HOME`
@@ -117,6 +123,6 @@ small.
 
 ## 8. Testing & release
 
-* `python3 -m unittest discover plugins/truthwright/tests` — server unit + protocol tests.
+* `python3 -m unittest discover plugins/truthwright-tracker/tests` — server unit + protocol tests.
 * `python3 scripts/validate_manifests.py` — manifest, marketplace and skill validation (CI).
 * Semantic versioning in `plugin.json`; changes recorded in `CHANGELOG.md`.

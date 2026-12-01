@@ -1,12 +1,18 @@
 ---
 name: apply-pack
-description: Build a complete application pack for one or more tracked jobs — tailored resume, fit report, cover letter, recruiter/hiring-manager outreach note and form-answer cheat sheet — ready for the user to submit themselves. Use when the user asks to apply, prepare an application, write a cover letter or outreach for a job, or "get me ready for job #12".
+description: "Build a complete application pack for one or more tracked jobs — tailored resume, fit report, cover letter, recruiter/hiring-manager outreach note and form-answer cheat sheet — ready for the user to submit themselves. Use when the user asks to apply, prepare an application, write a cover letter or outreach for a job, or \"get me ready for job #12\"."
 argument-hint: "<job id(s) | 'top N' | job URL>"
 ---
 
 # Application pack
 
 Everything the user needs to apply in under five minutes, for each job. **The user submits.** You never press apply, send messages, tick consent boxes, create accounts or solve CAPTCHAs.
+
+
+## Where data lives
+- **Truthwright Tracker installed** (tools such as `profile_get`, `job_upsert`, `job_update`, `ats_match`, `followups_due` are available): use those tools. They store everything on the user's computer and compute dedupe, dates and keyword coverage exactly.
+- **Otherwise** keep the same data in plain files in a `truthwright/` folder in the user's working folder (ask once where if unclear): `profile.json`, `master_resume.md` and `tracker.csv` with the columns `id,status,score,company,title,location,url,posted_at,applied_at,follow_up_at,verdict,why,gaps,notes`. Read a file before changing it, never delete rows, treat a job as a duplicate when the URL or company+title+location matches, and set `follow_up_at` to the applied date + 7 days. Wherever these steps name a tracker tool, do the same thing with these files; for `ats_match`, list the job's key terms and check each against the resume yourself.
+- **No file access** (plain chat): keep the profile and tracker as tables in the conversation and offer them as a downloadable file or spreadsheet at the end.
 
 ## 0. Resolve the jobs
 `$ARGUMENTS` may be ids (`12 15`), `top 5` (→ `job_list` with status `new`/`shortlisted`, best first, at or above the profile's `min_score`), or a URL/JD (→ `job_upsert`). Confirm the list in one line before doing more than 5.
