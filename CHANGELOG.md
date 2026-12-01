@@ -4,6 +4,8 @@ All notable changes are documented here. This project follows [Semantic Versioni
 ## [Unreleased]
 ### Added
 - ChatGPT / Codex plugin package: `chatgpt/` manifest and `scripts/build_chatgpt_zip.py`.
+### Changed
+- Job search uses only authorized sources: official job-board apps/connectors and public posting pages found by web search. No browser automation, sign-in or bulk crawling (aligns with the ChatGPT plugin guidelines).
 
 ## [1.1.0] — 2026-12-01
 ### Changed

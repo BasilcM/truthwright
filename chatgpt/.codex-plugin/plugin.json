@@ -1,7 +1,7 @@
 {
   "name": "truthwright",
-  "version": "1.1.0",
-  "description": "Truthwright is a human-led job-search copilot. It helps build a profile from your resume, find matching roles, assess fit, draft tailored ATS-friendly resumes and application materials, track your pipeline and prepare for interviews. Review all drafts and decide what to submit or send.",
+  "version": "1.1.1",
+  "description": "Truthwright is an honest, human-in-the-loop job-search copilot. It builds your master profile from your resume, finds fresh roles that match it, scores fit, tailors truth-locked ATS-safe resumes, prepares full application packs (fit report, cover letter, recruiter note, form answers), tracks your pipeline with follow-up reminders and prepares you for interviews. It never invents facts about you and never applies or sends messages on your behalf.",
   "author": {
     "name": "Basil Chacko Mathew",
     "url": "https://basilchackomathew.com"
@@ -12,8 +12,8 @@
   "keywords": ["jobs", "career", "resume", "ats", "job-search", "cover-letter", "interview-prep"],
   "interface": {
     "displayName": "Truthwright",
-    "shortDescription": "Job-search copilot",
-    "longDescription": "Truthwright supports a job search from profile setup through interview preparation. Build a profile from your resume, find recent roles, compare your experience with job requirements, draft tailored ATS-friendly resumes and application materials, track applications with follow-up reminders, and prepare for interviews. Review generated materials and decide what to submit or send.",
+    "shortDescription": "Honest job-search copilot",
+    "longDescription": "Truthwright helps you run an honest job search from start to finish. Set up your master profile once from your resume, then find fresh roles that fit you, see a fit score with real gaps, get an ATS-safe resume tailored to each job using only facts from your own experience, and build an application pack with a cover letter, recruiter note and form answers. Track every application, get reminded to follow up, and prepare for interviews with likely questions and STAR stories from your real work. Truthwright never invents facts and never applies or sends messages for you: you stay in control.",
     "developerName": "Basil Chacko Mathew",
     "category": "Productivity",
     "capabilities": [],
