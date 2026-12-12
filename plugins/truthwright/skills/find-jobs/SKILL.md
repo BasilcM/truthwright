@@ -11,14 +11,14 @@ Goal: a short, trustworthy list of **fresh, relevant** roles, not a long noisy o
 
 ## Where data lives
 - **Truthwright Tracker available** (tools such as `profile_get`, `job_upsert`, `job_update`, `ats_match`, `followups_due` are available): use those tools. They store everything on the user's computer and compute dedupe, dates and keyword coverage exactly.
-- **Otherwise** keep the same data in plain files in a `truthwright/` folder in the user's working folder (ask once where if unclear): `profile.json`, `master_resume.md` and `tracker.csv` with the columns `id,status,score,company,title,location,posting_page,posted_at,applied_at,follow_up_at,verdict,why,gaps,notes`. Read a file before changing it, never delete rows, treat a job as a duplicate when the posting page or company+title+location matches, and set `follow_up_at` to the applied date + 7 days. Wherever these steps name a tracker tool, do the same thing with these files; for `ats_match`, list the job's key terms and check each against the resume yourself.
+- **Otherwise** keep the same data in plain files in a `truthwright/` folder in the user's working folder (ask once where if unclear): `profile.json`, `master_resume.txt` (Markdown text) and `tracker.csv` with the columns `id,status,score,company,title,location,posting_page,posted_at,applied_at,follow_up_at,verdict,why,gaps,notes`. Read a file before changing it, never delete rows, treat a job as a duplicate when the posting page or company+title+location matches, and set `follow_up_at` to the applied date + 7 days. Wherever these steps name a tracker tool, do the same thing with these files; for `ats_match`, list the job's key terms and check each against the resume yourself.
 - **No file access** (plain chat): keep the profile and tracker as tables in the conversation and offer to save them as a file or spreadsheet at the end.
 
 ## 1. Load the profile
 Call `profile_get`. If `complete` is false, run the **setup** skill for the missing fields first. Apply any one-off focus the user asked for on top of the profile for this run only.
 
 ## 2. Plan the sweep
-Build 2–4 search queries per target title × location (title synonyms, seniority words). Pick sources with `references/sources.md`:
+Build 2–4 search queries per target title × location (title synonyms, seniority words). Pick sources with the `sources` reference in `references/`:
 - **Official job-board apps or connectors first**, when the user has connected one (they use the board's own authorized access).
 - **Your built-in web search** with recency words, restricted to a board or employer where useful, then open individual public posting pages the user could view without signing in.
 - Do **not** automate a browser, sign in on the user's behalf, crawl search-result pages in bulk, or use unofficial access. If a site's terms forbid automated access, point the user to it instead of reading it.
@@ -37,7 +37,7 @@ Drop, and count the reason:
 ## 4. Score fit (0–100)
 For each survivor:
 1. Call `ats_match` with the job description for deterministic keyword coverage.
-2. Judge fit with `references/scoring-rubric.md`, which blends coverage with seniority, domain, location and must-haves.
+2. Judge fit with the `scoring-rubric` reference in `references/`, which blends coverage with seniority, domain, location and must-haves.
 Write a one-line **why** and the real **gaps**. Do not inflate scores to make the list look better.
 
 ## 5. Log and dedupe
