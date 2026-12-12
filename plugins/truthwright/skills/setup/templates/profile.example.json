@@ -1,8 +1,8 @@
 {
   "name": "Jane Doe",
-  "email": "jane@example.com",
+  "email": "",
   "phone": "+00 00000 00000",
-  "links": {"linkedin": "linkedin.com/in/janedoe", "github": "github.com/janedoe", "portfolio": "janedoe.dev"},
+  "profiles": {"linkedin": "", "github": "", "portfolio": ""},
   "headline": "Machine Learning Engineer",
   "target_titles": ["Senior Machine Learning Engineer", "AI Engineer", "Senior Data Scientist"],
   "locations": ["Bengaluru, India", "Berlin, Germany"],

@@ -1,5 +1,5 @@
 # Full Name
-City, Country · +00 00000 00000 · email@example.com · linkedin.com/in/handle · github.com/handle · portfolio.dev
+City, Country · phone · email · LinkedIn handle · GitHub handle · portfolio
 
 ## Summary
 One paragraph: years of experience, specialities, the kind of problems you solve. (Tailored resumes rewrite this per job.)
@@ -22,7 +22,7 @@ Mon YYYY – Mon YYYY
 - …
 
 ## Projects
-### Project name — link
+### Project name — where to see it
 - What it does, your role, stack, outcome.
 
 ## Education

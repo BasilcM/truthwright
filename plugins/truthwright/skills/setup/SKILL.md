@@ -1,6 +1,6 @@
 ---
 name: setup
-description: "Create or update the user's Truthwright job-search profile and master resume. Use when the user first installs Truthwright, says \"set up my profile\", shares a resume to use for job hunting, or changes target roles, locations, seniority or preferences. Other Truthwright skills call this when profile_get reports missing fields."
+description: "Create or update the user's Truthwright job-search profile and master resume. Use when the user first starts with Truthwright, says \"set up my profile\", shares a resume to use for job hunting, or changes target roles, locations, seniority or preferences. Other Truthwright skills call this when profile_get reports missing fields."
 argument-hint: "[path to resume file, or blank to be interviewed]"
 ---
 
@@ -10,19 +10,19 @@ Build the **master profile**: the single source of truth every other Truthwright
 
 
 ## Where data lives
-- **Truthwright Tracker installed** (tools such as `profile_get`, `job_upsert`, `job_update`, `ats_match`, `followups_due` are available): use those tools. They store everything on the user's computer and compute dedupe, dates and keyword coverage exactly.
-- **Otherwise** keep the same data in plain files in a `truthwright/` folder in the user's working folder (ask once where if unclear): `profile.json`, `master_resume.md` and `tracker.csv` with the columns `id,status,score,company,title,location,url,posted_at,applied_at,follow_up_at,verdict,why,gaps,notes`. Read a file before changing it, never delete rows, treat a job as a duplicate when the URL or company+title+location matches, and set `follow_up_at` to the applied date + 7 days. Wherever these steps name a tracker tool, do the same thing with these files; for `ats_match`, list the job's key terms and check each against the resume yourself.
-- **No file access** (plain chat): keep the profile and tracker as tables in the conversation and offer them as a downloadable file or spreadsheet at the end.
+- **Truthwright Tracker available** (tools such as `profile_get`, `job_upsert`, `job_update`, `ats_match`, `followups_due` are available): use those tools. They store everything on the user's computer and compute dedupe, dates and keyword coverage exactly.
+- **Otherwise** keep the same data in plain files in a `truthwright/` folder in the user's working folder (ask once where if unclear): `profile.json`, `master_resume.md` and `tracker.csv` with the columns `id,status,score,company,title,location,posting_page,posted_at,applied_at,follow_up_at,verdict,why,gaps,notes`. Read a file before changing it, never delete rows, treat a job as a duplicate when the posting page or company+title+location matches, and set `follow_up_at` to the applied date + 7 days. Wherever these steps name a tracker tool, do the same thing with these files; for `ats_match`, list the job's key terms and check each against the resume yourself.
+- **No file access** (plain chat): keep the profile and tracker as tables in the conversation and offer to save them as a file or spreadsheet at the end.
 
 ## 1. Load what exists
 Call the `profile_get` tool (Truthwright MCP server). If `complete` is true, show a short summary and ask what to change. Otherwise continue with only the `missing` items.
 
 ## 2. Collect the resume
 In order of preference:
-1. A file path in `$ARGUMENTS` or an attached file (PDF, DOCX, MD, TXT): read it with the host's document tools.
+1. A file the user names or attaches (PDF, DOCX, MD, TXT): read it with the host's document tools.
 2. A resume pasted in chat.
 3. A connected source the user names (e.g. an Indeed or LinkedIn profile through a connector).
-4. Otherwise interview the user, one section at a time: roles (company, title, dates, location), 3–6 achievement bullets each with numbers *they* supply, education, certifications, projects, links.
+4. Otherwise interview the user, one section at a time: roles (company, title, dates, location), 3–6 achievement bullets each with numbers *they* supply, education, certifications, projects, online profiles.
 
 Convert it to clean Markdown using `templates/master_resume.template.md` (in this skill folder) as the shape. Keep every fact the user gave; the master resume should be **longer** than any one-page tailored resume, holding every bullet worth choosing from.
 

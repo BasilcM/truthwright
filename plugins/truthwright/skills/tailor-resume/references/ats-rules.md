@@ -6,7 +6,7 @@
 - Fonts: Calibri, Arial, Helvetica, Garamond or similar; body 10.5–12 pt; margins ≥ 0.5 in / 1.27 cm.
 - Dates as `Mon YYYY – Mon YYYY` or `Present`, consistent everywhere.
 - Contact details in the body text, not in a header.
-- Hyperlinks as visible text (`linkedin.com/in/name`), not hidden behind words.
+- Profile handles shown in full as plain visible text, never hidden behind other words.
 - PDF must contain selectable text (never a scanned image). Submit DOCX when the portal asks for Word.
 
 **Content**
